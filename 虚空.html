@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BS脚本 - 专业脚本工具</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff8a00, #e52e71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .module {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            flex: 1;
+            min-width: 300px;
+            max-width: 550px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .module:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .module-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .module-title i {
+            color: #ff8a00;
+        }
+        
+        .script-content {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            border-left: 4px solid #ff8a00;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(90deg, #ff8a00, #e52e71);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            margin-right: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(90deg, #2196F3, #21CBF3);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 5px;
+        }
+        
+        .contact-info p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .script-description {
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+        
+        .features li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .script-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        .feature-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #ff8a00;
+        }
+        
+        .group-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .group-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff8a00;
+            margin: 10px 0;
+        }
+        
+        .group-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .module {
+                min-width: 100%;
+            }
+            
+            .script-features {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>BS脚本</h1>
+            <p class="subtitle">专业脚本工具，提升您的使用体验</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="module">
+                <h2 class="module-title"><i class="fas fa-code"></i> 复制BS脚本</h2>
+                <div class="script-content">loadstring(game:HttpGet("https://gitlab.com/ajduoxcz/bs-center-of-the-black-hole/-/raw/main/BS%20Center%20of%20the%20black%20hole"))()</div>
+                <button class="btn" id="copyBtn">
+                    <i class="fas fa-copy"></i> 复制脚本
+                </button>
+                
+                <div class="script-description">
+                    <h3>脚本说明</h3>
+                    <p>BS脚本是一款功能强大的通用脚本工具，具有以下特点：</p>
+                    <ul class="features">
+                        <li>拥有超多通用功能，满足各种需求</li>
+                        <li>娱乐性和实用性强大</li>
+                        <li>持续更新，保持功能最新</li>
+                        <li>简单易用，一键执行</li>
+                        <li>兼容多种服务器</li>
+                    </ul>
+                    
+                    <div class="script-features">
+                        <div class="feature-card">
+                            <i class="fas fa-gamepad"></i>
+                            <h4>娱乐功能</h4>
+                            <p>丰富的游戏增强功能</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-tools"></i>
+                            <h4>实用工具</h4>
+                            <p>多种实用工具集成</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-bolt"></i>
+                            <h4>高效性能</h4>
+                            <p>优化性能，流畅体验</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>安全可靠</h4>
+                            <p>经过测试，安全使用</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="module">
+                <h2 class="module-title"><i class="fas fa-users"></i> 联系我们</h2>
+                
+                <div class="group-info">
+                    <h3>BS脚本官方QQ群</h3>
+                    <div class="group-number">467186748</div>
+                    <p>加入群聊与其他用户交流使用心得</p>
+                    <p class="group-description">获取最新更新、技术支持和脚本教程</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-qq"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>作者QQ</h3>
+                        <p>QQ号：1545959422</p>
+                        <p>主要开发者，负责脚本核心功能</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-qq"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>副作者QQ</h3>
+                        <p>QQ号：1710433791</p>
+                        <p>协助开发，提供技术支持</p>
+                    </div>
+                </div>
+                
+                <button class="btn" id="copyGroupBtn">
+                    <i class="fas fa-copy"></i> 复制群号
+                </button>
+                <button class="btn" id="contactAuthorBtn">
+                    <i class="fas fa-user"></i> 联系作者
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 BS脚本 - 版权所有 | 专业脚本工具提供者</p>
+        </footer>
+        
+        <div class="notification" id="notification">
+            <i class="fas fa-check-circle"></i>
+            <span>脚本已复制到剪贴板！</span>
+        </div>
+    </div>
+    
+    <script>
+        // 复制脚本功能
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const scriptContent = document.querySelector('.script-content').textContent;
+            
+            // 使用现代剪贴板API
+            navigator.clipboard.writeText(scriptContent).then(function() {
+                showNotification('脚本已复制到剪贴板！');
+            }).catch(function() {
+                // 如果现代API失败，使用传统方法
+                const textArea = document.createElement('textarea');
+                textArea.value = scriptContent;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification('脚本已复制到剪贴板！');
+            });
+        });
+        
+        // 复制群号功能
+        document.getElementById('copyGroupBtn').addEventListener('click', function() {
+            const groupNumber = "467186748";
+            
+            // 使用现代剪贴板API
+            navigator.clipboard.writeText(groupNumber).then(function() {
+                showNotification('QQ群号已复制到剪贴板！');
+            }).catch(function() {
+                // 如果现代API失败，使用传统方法
+                const textArea = document.createElement('textarea');
+                textArea.value = groupNumber;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification('QQ群号已复制到剪贴板！');
+            });
+        });
+        
+        // 显示通知
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.querySelector('span').textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(function() {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+       
+        
+        document.getElementById('contactAuthorBtn').addEventListener('click', function() {
+            showNotification('请添加作者QQ进行交流');
+        });
+    </script>
+</body>
+</html>
